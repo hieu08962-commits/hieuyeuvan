@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>💖 Beautiful in White 💖</title>
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #0d1b2a;
+      overflow: hidden;
+      font-family: 'Poppins', sans-serif;
+      color: white;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+    }
+
+    /* Hiệu ứng trái tim */
+    .heart {
+      position: fixed;
+      top: -10px;
+      color: pink;
+      font-size: 18px;
+      opacity: 0.9;
+      animation: fall linear forwards;
+      pointer-events: none;
+    }
+
+    @keyframes fall {
+      0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(110vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    .container {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 60px;
+      z-index: 2;
+    }
+
+    /* Khung ảnh */
+    .photo-frame {
+      width: 320px;
+      height: 420px;
+      overflow: hidden;
+      border-radius: 20px;
+      position: relative;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+      background: #fff;
+    }
+
+    .photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      position: absolute;
+      top: 0;
+      left: 0;
+      opacity: 0;
+      transition: opacity 1.5s ease-in-out;
+      border-radius: 20px;
+    }
+
+    .photo-frame img.active {
+      opacity: 1;
+    }
+
+    /* Countdown */
+    .countdown-box {
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 20px;
+      padding: 30px 40px;
+      text-align: center;
+      backdrop-filter: blur(6px);
+      box-shadow: 0 5px 25px rgba(255,255,255,0.2);
+    }
+
+    .countdown-box h2 {
+      font-family: 'Pacifico', cursive;
+      font-size: 1.8rem;
+      margin-bottom: 25px;
+      color: #ffb6c1;
+      text-shadow: 0 0 10px rgba(255,182,193,0.8);
+    }
+
+    .timer {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      font-size: 1rem;
+    }
+
+    .timer div {
+      background: rgba(255,255,255,0.15);
+      padding: 15px 25px;
+      border-radius: 10px;
+    }
+
+    .timer span {
+      display: block;
+      font-size: 2rem;
+      font-weight: 600;
+    }
+
+    .music-controls {
+      margin-top: 25px;
+    }
+
+    .music-controls button {
+      background: rgba(255,255,255,0.2);
+      border: none;
+      padding: 10px 25px;
+      border-radius: 12px;
+      color: white;
+      font-size: 1rem;
+      cursor: pointer;
+      margin: 0 5px;
+      transition: background 0.3s;
+    }
+
+    .music-controls button:hover {
+      background: rgba(255,255,255,0.4);
+    }
+
+    .subtitle {
+      margin-top: 15px;
+      font-family: 'Pacifico', cursive;
+      font-size: 1.2rem;
+      color: #ffd1dc;
+      text-shadow: 0 0 10px rgba(255,182,193,0.6);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="photo-frame">
+      <img src="z7029932465207_35943fbdfc0323ec4a3c6de0da88cdf9.jpg" class="active">
+      <img src="z7029932477852_2de4eaed99611160db326eaa8f2a4714.jpg">
+      <img src="z7029932483130_e008a257bb5ee2bc6710283258d32e1c.jpg">
+    </div>
+
+    <div class="countdown-box">
+      <h2>💞 Đếm ngược đến 11/12/2025 💞</h2>
+      <div class="timer">
+        <div><span id="days">0</span>Ngày</div>
+        <div><span id="hours">0</span>Giờ</div>
+        <div><span id="minutes">0</span>Phút</div>
+        <div><span id="seconds">0</span>Giây</div>
+      </div>
+
+      <div class="music-controls">
+        <button id="playMusic">▶️ Phát nhạc</button>
+        <button id="pauseMusic">⏸️ Dừng nhạc</button>
+      </div>
+
+      <div class="subtitle">Beautiful in White 💕</div>
+    </div>
+  </div>
+
+  <audio id="bgMusic" src="Westlife -  Beautiful in white (Lyrics).mp3"></audio>
+
+  <script>
+    // Countdown
+    const countdownDate = new Date("Dec 11, 2025 00:00:00").getTime();
+    const daysEl = document.getElementById("days");
+    const hoursEl = document.getElementById("hours");
+    const minutesEl = document.getElementById("minutes");
+    const secondsEl = document.getElementById("seconds");
+
+    setInterval(() => {
+      const now = new Date().getTime();
+      const distance = countdownDate - now;
+      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+      daysEl.innerText = days;
+      hoursEl.innerText = hours;
+      minutesEl.innerText = minutes;
+      secondsEl.innerText = seconds;
+    }, 1000);
+
+    // Ảnh tự động chuyển (fade)
+    const slides = document.querySelectorAll(".photo-frame img");
+    let index = 0;
+    setInterval(() => {
+      slides[index].classList.remove("active");
+      index = (index + 1) % slides.length;
+      slides[index].classList.add("active");
+    }, 4000);
+
+    // Nhạc
+    const music = document.getElementById("bgMusic");
+    document.getElementById("playMusic").addEventListener("click", () => music.play());
+    document.getElementById("pauseMusic").addEventListener("click", () => music.pause());
+
+    // Trái tim bay
+    const colors = ["#ff6b81", "#f9a8d4", "#ffe066", "#c084fc", "#60a5fa"];
+    setInterval(() => {
+      const heart = document.createElement("div");
+      heart.classList.add("heart");
+      heart.textContent = "💖";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.fontSize = Math.random() * 20 + 10 + "px";
+      heart.style.color = colors[Math.floor(Math.random() * colors.length)];
+      heart.style.animationDuration = Math.random() * 3 + 4 + "s";
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 7000);
+    }, 250);
+  </script>
+</body>
+</html>
